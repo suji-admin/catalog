@@ -111,3 +111,28 @@ def test_full_product_page_uses_four_queries(client, django_assert_num_queries, 
     # The client renders the template, including each product's category and tags.
     with django_assert_num_queries(4):
         _list_products(client)
+
+
+def test_search_over_200_characters_shows_an_error(client):
+    response = _list_products(client, q="x" * 201)
+    assert "Search must be 200 characters or fewer." in response.content.decode()
+
+
+def test_unknown_category_shows_an_error(client, catalog):
+    response = _list_products(client, category="Cables")
+    assert "The selected category does not exist." in response.content.decode()
+
+
+def test_selecting_two_categories_shows_an_error(client, catalog):
+    response = _list_products(client, category=["Monitors", "Keyboards"])
+    assert "Choose only one category." in response.content.decode()
+
+
+def test_unknown_tag_shows_an_error_even_with_a_valid_tag(client, catalog):
+    response = _list_products(client, tag=["Portable", "Waterproof"])
+    assert "One or more selected tags do not exist." in response.content.decode()
+
+
+def test_blank_and_repeated_tags_count_as_one_selection(client, catalog):
+    response = _list_products(client, tag=["", "Portable", "Portable"])
+    assert response.context["selected_tags"] == ["Portable"]

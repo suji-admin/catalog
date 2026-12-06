@@ -45,7 +45,7 @@
   <form method="get" class="product-filters">
     <div>
       <label for="category">Category</label>
-      <select id="category" name="category">
+      <select id="category" name="category"{% if form.category.errors %} aria-invalid="true" aria-describedby="category-error"{% endif %}>
         <option value="">All categories</option>
         {% for category in categories %}
           <option value="{{ category.name }}"{% if category.name == selected_category %} selected{% endif %}>
@@ -53,17 +53,20 @@
           </option>
         {% endfor %}
       </select>
+      {% if form.category.errors %}<div id="category-error">{{ form.category.errors }}</div>{% endif %}
     </div>
 
     <div>
       <label for="search">Search descriptions</label>
-      <input id="search" type="search" name="q" value="{{ request.GET.q }}">
+      <input id="search" type="search" name="q" value="{{ request.GET.q }}"{% if form.q.errors %} aria-invalid="true" aria-describedby="search-error"{% endif %}>
+      {% if form.q.errors %}<div id="search-error">{{ form.q.errors }}</div>{% endif %}
       <button type="submit">Search</button>
     </div>
 
-    <fieldset aria-describedby="tag-help">
+    <fieldset aria-describedby="tag-help{% if form.tag.errors %} tag-error{% endif %}">
       <legend>Tags</legend>
       <p id="tag-help" class="filter-help">Only products with every tag you select will appear.</p>
+      {% if form.tag.errors %}<div id="tag-error">{{ form.tag.errors }}</div>{% endif %}
       <div class="tag-options">
         {% for tag in tags %}
           <label>
@@ -76,6 +79,7 @@
     </fieldset>
   </form>
 
+  {% if not form.errors %}
   <ul class="product-results">
     {% for product in products %}
       <li>
@@ -88,5 +92,6 @@
       <li>No products found.</li>
     {% endfor %}
   </ul>
+  {% endif %}
 </body>
 </html>

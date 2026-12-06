@@ -1,38 +1,30 @@
 from django.shortcuts import render
 
+from .forms import ProductSearchForm
 from .models import Category, Product, Tag
-
-
-def filter_products(products, *, category_name="", tag_names=(), search_text=""):
-    if category_name:
-        products = products.filter(category__name=category_name)
-
-    # Each selected tag narrows the queryset, so a product must match them all.
-    for tag_name in tag_names:
-        products = products.filter(tags__name=tag_name)
-
-    search_text = search_text.strip()
-    if search_text:
-        products = products.filter(description__icontains=search_text)
-
-    return products
+from .search import search_products
 
 
 def product_list(request):
-    category_name = request.GET.get("category", "")
-    selected_tags = request.GET.getlist("tag")
-    products = filter_products(
-        Product.objects.select_related("category").prefetch_related("tags"),
-        category_name=category_name,
-        tag_names=selected_tags,
-        search_text=request.GET.get("q", ""),
-    )
+    categories = list(Category.objects.order_by("name"))
+    tags = list(Tag.objects.order_by("name"))
+    form = ProductSearchForm(request.GET, categories=categories, tags=tags)
+
+    if form.is_valid():
+        products = search_products(
+            category_name=form.cleaned_data["category"],
+            tag_names=form.cleaned_data["tag"],
+            search_text=form.cleaned_data["q"],
+        )
+    else:
+        products = Product.objects.none()
 
     context = {
+        "form": form,
         "products": products,
-        "categories": Category.objects.order_by("name"),
-        "selected_category": category_name,
-        "tags": Tag.objects.order_by("name"),
-        "selected_tags": selected_tags,
+        "categories": categories,
+        "selected_category": form.cleaned_data.get("category", ""),
+        "tags": tags,
+        "selected_tags": form["tag"].value(),
     }
     return render(request, "catalog/product_list.html", context)

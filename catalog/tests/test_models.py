@@ -8,6 +8,18 @@ from catalog.models import Category, Product, Tag
 pytestmark = pytest.mark.django_db
 
 
+def test_category_display_name_is_its_name():
+    category = Category(name="Monitors")
+
+    assert str(category) == "Monitors"
+
+
+def test_product_display_name_is_its_name():
+    product = Product(name="Carry Screen")
+
+    assert str(product) == "Carry Screen"
+
+
 def test_category_with_products_is_protected(catalog):
     with pytest.raises(ProtectedError):
         catalog.carry.category.delete()
