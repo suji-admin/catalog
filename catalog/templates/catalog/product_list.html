@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Products</title>
+  <style>
+    .product-filters {
+      display: grid;
+      gap: 0.75rem;
+      max-width: 36rem;
+    }
+
+    .filter-help {
+      color: #435f86;
+      margin: 0 0 0.5rem;
+    }
+
+    .tag-options {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.5rem 1rem;
+    }
+
+    .product-results {
+      list-style: none;
+      max-width: 65ch;
+      padding: 0;
+    }
+
+    .product-results li {
+      border-top: 1px solid #ccc;
+      padding: 0.75rem 0;
+    }
+
+    .product-results h2,
+    .product-results p {
+      margin: 0.25rem 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>Products</h1>
+
+  <form method="get" class="product-filters">
+    <div>
+      <label for="category">Category</label>
+      <select id="category" name="category">
+        <option value="">All categories</option>
+        {% for category in categories %}
+          <option value="{{ category.name }}"{% if category.name == selected_category %} selected{% endif %}>
+            {{ category.name }}
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div>
+      <label for="search">Search descriptions</label>
+      <input id="search" type="search" name="q" value="{{ request.GET.q }}">
+      <button type="submit">Search</button>
+    </div>
+
+    <fieldset aria-describedby="tag-help">
+      <legend>Tags</legend>
+      <p id="tag-help" class="filter-help">Only products with every tag you select will appear.</p>
+      <div class="tag-options">
+        {% for tag in tags %}
+          <label>
+            <input type="checkbox" name="tag" value="{{ tag.name }}"
+                   {% if tag.name in selected_tags %}checked{% endif %}>
+            {{ tag.name }}
+          </label>
+        {% endfor %}
+      </div>
+    </fieldset>
+  </form>
+
+  <ul class="product-results">
+    {% for product in products %}
+      <li>
+        <h2>{{ product.name }}</h2>
+        <p>{{ product.description }}</p>
+        <p><strong>Category</strong> · {{ product.category.name }}</p>
+        <p><strong>Tags</strong> · {{ product.tags.all|join:", "|default:"No tags" }}</p>
+      </li>
+    {% empty %}
+      <li>No products found.</li>
+    {% endfor %}
+  </ul>
+</body>
+</html>
