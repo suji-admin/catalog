@@ -5,6 +5,11 @@
 __pycache__/
 *.py[cod]
 
+# Local test and coverage output
+.pytest_cache/
+.coverage
+htmlcov/
+
 # Local SQLite database
 db.sqlite3
 db.sqlite3-*

@@ -1,0 +1,367 @@
+[
+{
+  "model": "catalog.category",
+  "pk": 1,
+  "fields": {
+    "name": "Keyboards"
+  }
+},
+{
+  "model": "catalog.category",
+  "pk": 2,
+  "fields": {
+    "name": "Headphone"
+  }
+},
+{
+  "model": "catalog.category",
+  "pk": 3,
+  "fields": {
+    "name": "Monitors"
+  }
+},
+{
+  "model": "catalog.category",
+  "pk": 4,
+  "fields": {
+    "name": "Laptop"
+  }
+},
+{
+  "model": "catalog.category",
+  "pk": 5,
+  "fields": {
+    "name": "Speaker"
+  }
+},
+{
+  "model": "catalog.tag",
+  "pk": 1,
+  "fields": {
+    "name": "Wired"
+  }
+},
+{
+  "model": "catalog.tag",
+  "pk": 3,
+  "fields": {
+    "name": "Rechargeable"
+  }
+},
+{
+  "model": "catalog.tag",
+  "pk": 4,
+  "fields": {
+    "name": "Noise Cancelling"
+  }
+},
+{
+  "model": "catalog.tag",
+  "pk": 5,
+  "fields": {
+    "name": "Ergonomic"
+  }
+},
+{
+  "model": "catalog.tag",
+  "pk": 6,
+  "fields": {
+    "name": "Portable"
+  }
+},
+{
+  "model": "catalog.tag",
+  "pk": 7,
+  "fields": {
+    "name": "USB-C"
+  }
+},
+{
+  "model": "catalog.tag",
+  "pk": 8,
+  "fields": {
+    "name": "Verified"
+  }
+},
+{
+  "model": "catalog.tag",
+  "pk": 9,
+  "fields": {
+    "name": "Customizable"
+  }
+},
+{
+  "model": "catalog.tag",
+  "pk": 10,
+  "fields": {
+    "name": "Backlit"
+  }
+},
+{
+  "model": "catalog.tag",
+  "pk": 11,
+  "fields": {
+    "name": "Mac Compatible"
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 1,
+  "fields": {
+    "name": "Travel Keyboard",
+    "description": "A compact keyboard that fits in a laptop bag and charges over USB-C.",
+    "category": 1,
+    "tags": [
+      3,
+      6,
+      7
+    ]
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 2,
+  "fields": {
+    "name": "Split Desk Keyboard",
+    "description": "Two angled halves and a padded palm rest keep wrists straight during long typing sessions. A cable connects it to the desk computer.",
+    "category": 1,
+    "tags": [
+      1,
+      5
+    ]
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 3,
+  "fields": {
+    "name": "Night Shift Keyboard",
+    "description": "Backlit keys with adjustable brightness make the legends easy to read in a dark room. The USB-C cable detaches for transport.",
+    "category": 1,
+    "tags": [
+      1,
+      7,
+      10
+    ]
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 4,
+  "fields": {
+    "name": "Shortcut Pad",
+    "description": "A small keypad with twelve programmable shortcuts sits beside a full-size keyboard to speed up editing.",
+    "category": 1,
+    "tags": [
+      9,
+      11
+    ]
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 5,
+  "fields": {
+    "name": "Commuter Headphones",
+    "description": "Folding ear cups fit in a laptop bag. Active noise cancellation softens the sound of the train on the way to work.",
+    "category": 2,
+    "tags": [
+      3,
+      4,
+      6
+    ]
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 6,
+  "fields": {
+    "name": "Studio Monitor Headphones",
+    "description": "A coiled cable reaches across a mixing desk, and the over-ear cups let you check a recording in comfort.",
+    "category": 2,
+    "tags": [
+      1
+    ]
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 7,
+  "fields": {
+    "name": "USB-C Meeting Headset",
+    "description": "A boom microphone and a USB-C plug make it easy to join a call from a shared desk.",
+    "category": 2,
+    "tags": [
+      1,
+      7,
+      11
+    ]
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 8,
+  "fields": {
+    "name": "Quiet Study Earbuds",
+    "description": "Small rechargeable earbuds reduce background noise while you read. Their pocket case holds a spare charge.",
+    "category": 2,
+    "tags": [
+      3,
+      4
+    ]
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 9,
+  "fields": {
+    "name": "Carry Screen",
+    "description": "A slim second display slides into a laptop bag and uses one USB-C cable for both power and video.",
+    "category": 3,
+    "tags": [
+      6,
+      7
+    ]
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 10,
+  "fields": {
+    "name": "Pivot Desk Monitor",
+    "description": "A height-adjustable stand rotates the screen into portrait mode for reading long documents.",
+    "category": 3,
+    "tags": [
+      5
+    ]
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 11,
+  "fields": {
+    "name": "Docking Monitor",
+    "description": "A widescreen display with a built-in USB-C hub connects a Mac and desk peripherals through a single cable.",
+    "category": 3,
+    "tags": [
+      1,
+      7,
+      11
+    ]
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 12,
+  "fields": {
+    "name": "Basic Office Display",
+    "description": "A simple matte display with an HDMI input and a fixed stand for a shared reception desk.",
+    "category": 3,
+    "tags": []
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 13,
+  "fields": {
+    "name": "Travel Notebook",
+    "description": "A light notebook fits in a laptop bag and charges over USB-C between meetings.",
+    "category": 4,
+    "tags": [
+      3,
+      6,
+      7
+    ]
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 14,
+  "fields": {
+    "name": "Developer Notebook",
+    "description": "A backlit keyboard and replaceable memory make this notebook useful for coding late at a desk.",
+    "category": 4,
+    "tags": [
+      9,
+      10
+    ]
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 15,
+  "fields": {
+    "name": "Convertible Notebook",
+    "description": "A folding hinge lets you switch between a laptop and a tablet for taking notes on the move.",
+    "category": 4,
+    "tags": [
+      3,
+      6
+    ]
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 16,
+  "fields": {
+    "name": "Refurbished Office Laptop",
+    "description": "A refurbished notebook with a tested battery and a verified inspection record for the office equipment pool.",
+    "category": 4,
+    "tags": [
+      3,
+      8
+    ]
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 17,
+  "fields": {
+    "name": "Pocket Speaker",
+    "description": "A rechargeable speaker fits in a laptop bag for small presentations away from the office.",
+    "category": 5,
+    "tags": [
+      3,
+      6
+    ]
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 18,
+  "fields": {
+    "name": "Desk Speaker Pair",
+    "description": "Two small speakers connect to a desktop audio jack with a cable. A front dial controls the volume.",
+    "category": 5,
+    "tags": [
+      1
+    ]
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 19,
+  "fields": {
+    "name": "USB-C Conference Speaker",
+    "description": "A USB-C speakerphone sits in the middle of a meeting table so everyone can hear the call from a connected Mac.",
+    "category": 5,
+    "tags": [
+      1,
+      7,
+      11
+    ]
+  }
+},
+{
+  "model": "catalog.product",
+  "pk": 20,
+  "fields": {
+    "name": "Bookshelf Speaker Set",
+    "description": "A pair of bookshelf speakers has adjustable bass and treble for tuning playback to a quiet room.",
+    "category": 5,
+    "tags": [
+      9
+    ]
+  }
+}
+]
