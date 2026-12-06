@@ -4,9 +4,7 @@ A Django and SQLite app for searching desk equipment by description, category, a
 
 ## Setup and run
 
-Requires Python 3.10 or newer. Check with `python3 --version`. Tested with Python 3.10.9.
-
-From the cloned repository, run:
+Requires Python 3.10 or newer. Tested with Python 3.10.9. From the cloned repository, run the following commands on macOS.
 
 ```sh
 python3 -m venv .venv
@@ -21,24 +19,43 @@ Open the [product catalog](http://127.0.0.1:8000/products/). For admin access, r
 
 ## Data model
 
-All columns are `NOT NULL`. Each table has an auto-incrementing `INTEGER` primary key named `id`.
+Every table has an auto-incrementing `INTEGER` primary key named `id`. All columns are `NOT NULL`.
 
-| Table | Other columns | Indexes |
-|---|---|---|
-| `catalog_category` | `name VARCHAR(100)` | Unique `name` |
-| `catalog_tag` | `name VARCHAR(100)` | Unique `name` |
-| `catalog_product` | `name VARCHAR(100)`, `description TEXT`, `category_id BIGINT` | `category_id` |
-| `catalog_product_tags` | `product_id BIGINT`, `tag_id BIGINT` | `product_id`, `tag_id`, unique `(product_id, tag_id)` |
+| Table | Other columns | Constraints |
+| --- | --- | --- |
+| `catalog_category` | `name VARCHAR(100)` | Unique name |
+| `catalog_tag` | `name VARCHAR(100)` | Unique name |
+| `catalog_product` | `name VARCHAR(100)`, `description TEXT`, `category_id BIGINT` | `category_id` references a category |
+| `catalog_product_tags` | `product_id BIGINT`, `tag_id BIGINT` | Both are foreign keys. Each product–tag pair is unique. |
 
-Each product belongs to one category and can have zero or more tags. Name indexes support category and tag lookups. Foreign-key indexes support finding the related products and loading their tags. Description search matches substrings anywhere in the text, where a standard index offers little benefit.
+## Sample data
 
-## Sample data and assumptions
+The sample records were entered through Django admin and exported to `catalog/fixtures/catalog_sample.json`. Loading the fixture restores **5 categories, 10 tags, and 20 products**.
 
-The fixture contains **5 categories, 10 tags, and 20 products** entered through Django admin.
+To try all three filters, search for `laptop bag`, select **Monitors**, and check **Portable** and **USB-C**. The only result is **Carry Screen**.
 
-Description search is case-insensitive and accepts up to 200 characters after trimming. Users may select one category and multiple tags. A product must match **every selected tag**.
+## Assumptions
 
-To check all three filters, search for `laptop bag`, select **Monitors**, and check **Portable** and **USB-C**. The expected result is **Carry Screen**.
+- Each product belongs to one category.
+- Each product can have zero or more tags.
+- Selecting two tags means the product must have both tags.
+- Search matches a substring anywhere in the description and accepts up to 200 characters after trimming surrounding whitespace.
+- Search, one category, and any number of tags can be combined. A product must match all of them.
+- If a URL names an unknown category or tag, or more than one category (for example, an edited or outdated link), the page shows an error and no products. A search over 200 characters also shows an error.
+
+## Design decisions
+
+- Category and tag names already have unique indexes. The database uses them to look up the names in a filter.
+- Foreign-key indexes help the database find products in a category or linked to a tag.
+- A description search can match text in the middle of a word or phrase, where a standard Database index offers little benefit.
+- The search adds one `.filter(tags__name=...)` per selected tag. Each call narrows the results to products that also have that tag.
+- `select_related("category")` and `prefetch_related("tags")` load each result's category and tags in bulk. A test checks that the page uses 4 queries for both 1 and 20 products.
+
+## Known limitations
+
+- Product results have no guaranteed order or sorting controls. 
+- All matches appear on one page without pagination. 
+- The site root (`/`) returns HTTP 404. The catalog opens at `/products/`.
 
 ## Tests
 
