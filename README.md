@@ -60,3 +60,21 @@ To try all three filters, search for `laptop bag`, select **Monitors**, and chec
 ## Tests
 
 Run `python -m pytest` with the virtual environment active.
+
+## AI usage
+
+I used OpenAI Codex as a pair programmer. I made the design decisions, chose which tests to include, and reviewed changes before committing them.
+
+| Area | My decisions | Codex’s work |
+| --- | --- | --- |
+| Data model | Each product has one category and can have several tags. A category cannot be deleted while a product uses it. | Wrote the models in `catalog/models.py` and registered them in Django admin. |
+| Search | Products must match every selected tag. I kept search logic separate from the view so I could change the rules in one place. | Wrote the query in `catalog/search.py` and connected it to the view. |
+| Validation | I listed edge cases and chose how to handle them. For example, an unknown tag shows an error, while a repeated tag counts once. | Implemented the rules in `catalog/forms.py`. |
+| Layout | I chose the filter order, tag layout, and where errors appear. | Wrote the product list template and CSS. |
+| Test coverage | I set a 100% line coverage target for models and views. From the cases Codex suggested, I chose which to include, such as checking database query counts. | Suggested test cases and wrote the selected tests in `catalog/tests/`. |
+| Test organization | I asked for shared test data to reduce repetition and a leading `_` to mark helpers used only within one test file. | Wrote the shared pytest fixture and helpers. |
+| README | I drafted including which sections to include and what each section to include. I modified from Codex draft and confirmed the final README. | Helped write and edit the README. |
+
+**Verification.** I ran the tests locally and checked the filters in the browser.
+
+**Sample data.** I entered the categories, tags, and first product through Django admin. Codex entered the remaining 19 products.
